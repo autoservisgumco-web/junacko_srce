@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="sr-Cyrl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061A35">
+<title>Јавни превоз у Великој Плани — анкета | Одговорна Плана</title>
+<meta name="description" content="Поделите своје искуство и потребе у вези са јавним превозом у Великој Плани. Анкета је анонимна.">
+<link rel="canonical" href="https://odgovornaplana.org/odgovorna-plana/anketa.html">
+<link rel="stylesheet" href="style.css">
+<style>
+.survey-wrap{width:min(850px,calc(100% - 32px));margin:0 auto;padding:28px 0 76px}
+.survey-hero{background:linear-gradient(125deg,#061A35,#0d3263 70%,#2166F3);color:#fff;padding:34px 0 38px}
+.survey-hero .wrap{width:min(850px,calc(100% - 32px))}
+.survey-kicker{font-size:11px;font-weight:900;letter-spacing:2px;color:#9fc3ff}
+.survey-hero h1{font-size:clamp(32px,6vw,48px);line-height:1.08;letter-spacing:-1px;margin:12px 0}
+.survey-hero p{max-width:700px;color:#e0ebfa;margin:0;font-size:16px}
+.survey-back{display:inline-block;color:#d9e8ff;text-decoration:none;font-weight:750;margin-bottom:18px}
+.survey-info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.survey-info div{border:1px solid #ffffff30;background:#ffffff12;border-radius:12px;padding:12px}
+.survey-info strong,.survey-info span{display:block}.survey-info strong{font-size:14px}.survey-info span{font-size:12px;color:#d4e2f5;margin-top:3px}
+.survey-notice{background:#e8f1fb;border:1px solid #d6e4f4;color:#24415f;border-radius:14px;padding:16px 18px;margin:0 0 20px}
+.survey-notice strong{color:#061A35}
+.survey-progress{background:#fff;border:1px solid #dce5f0;border-radius:14px;padding:15px 17px;margin-bottom:16px}
+.survey-progress-row{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:800;color:#193657}
+.survey-progress-track{height:8px;background:#e8eef6;border-radius:20px;overflow:hidden;margin-top:10px}
+.survey-progress-fill{height:100%;width:0;background:#2166F3;border-radius:20px;transition:width .2s}
+.survey-question{background:#fff;border:1px solid #dce5f0;border-radius:15px;padding:20px;margin:13px 0;box-shadow:0 8px 25px #061a3508}
+.survey-question-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.survey-number{flex:0 0 30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#e8f1fb;color:#174b91;font-weight:900;font-size:13px}
+.survey-question h2{font-size:18px;line-height:1.35;margin:2px 0;color:#061A35}
+.survey-required{color:#b42318;font-size:12px;font-weight:800;margin-left:5px}
+.survey-options{display:grid;gap:9px}
+.survey-option{display:flex;gap:11px;align-items:flex-start;border:1px solid #dce5f0;border-radius:10px;padding:12px 13px;cursor:pointer;background:#fbfdff;transition:border-color .15s,background .15s}
+.survey-option:has(input:checked){border-color:#2166F3;background:#edf4ff}
+.survey-option input{width:18px;height:18px;flex:0 0 18px;margin:2px 0 0;accent-color:#2166F3}
+.survey-option span{font-size:15px;line-height:1.4}
+.survey-question textarea{width:100%;min-height:105px;border:1px solid #cbd8e8;border-radius:10px;padding:12px;font:inherit;color:#142844;background:#fbfdff;resize:vertical}
+.survey-question textarea:focus{outline:3px solid #2166f322;border-color:#2166F3}
+.survey-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:22px 0}
+.survey-submit{background:#2166F3;color:#fff;border:0;border-radius:11px;padding:14px 22px;font-weight:850;font-size:16px;cursor:pointer;min-height:50px}
+.survey-submit:disabled{opacity:.6;cursor:wait}
+.survey-status{display:none;padding:14px 16px;border-radius:11px;margin:15px 0;font-weight:650}
+.survey-status.error{display:block;background:#fff0ef;border:1px solid #f2c4bf;color:#9f251d}
+.survey-status.success{display:block;background:#eaf8f0;border:1px solid #b9e5ca;color:#17643b}
+.survey-small{font-size:12px;color:#64748b;max-width:580px}
+.survey-thanks{display:none;text-align:center;background:#fff;border:1px solid #b9e5ca;border-radius:18px;padding:32px 22px}
+.survey-thanks h2{font-size:26px;color:#17643b;margin:10px 0}
+.survey-thanks p{color:#526780;max-width:560px;margin:0 auto}
+.survey-loader{padding:28px;background:#fff;border:1px dashed #b9c9df;border-radius:14px;color:#64748b;text-align:center}
+.survey-honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+@media(max-width:620px){.survey-info{grid-template-columns:1fr}.survey-info div{padding:10px 12px}.survey-wrap{padding-top:18px}.survey-question{padding:16px}.survey-question h2{font-size:17px}.survey-actions{display:grid}.survey-submit{width:100%}}
+</style>
+</head>
+<body>
+<header class="op-header"><div class="wrap op-header-inner">
+<a class="brand op-brand" href="index.html">ОДГОВОРНА ПЛАНА<small>МЕСТО ЗА ЗАЈЕДНИЧКО ДЕЛОВАЊЕ</small></a>
+<nav class="op-top-nav" aria-label="Главна навигација">
+<a href="index.html">Почетна</a><a href="kampanje.html">Кампање</a><a href="akcije.html">Акције</a><a class="active" href="anketa.html" aria-current="page">Анкета</a><a href="kako-mozemo-zajedno.html">Како можемо заједно?</a><a href="o-projektu.html">О пројекту</a><a href="blog.html">Блог</a>
+</nav></div></header>
+
+<section class="survey-hero"><div class="wrap">
+<a class="survey-back" href="index.html">← Назад на Одговорну Плану</a>
+<div class="survey-kicker">ИСТРАЖИВАЊЕ ПОТРЕБА ГРАЂАНА</div>
+<h1>Јавни превоз у Великој Плани</h1>
+<p>Ред вожње треба да прати живот људи. Подели своје искуство — када путујеш, шта ти недостаје и шта би требало променити.</p>
+<div class="survey-info">
+<div><strong>Анонимно</strong><span>Не тражимо име ни контакт</span></div>
+<div><strong>Око 3 минута</strong><span>Кратка питања, конкретни одговори</span></div>
+<div><strong>За боље одлуке</strong><span>Резултати ће бити основ за предлоге</span></div>
+</div>
+</div></section>
+
+<main class="survey-wrap">
+<div class="survey-notice"><strong>Зашто прикупљамо ове податке?</strong><br>Желимо да разумемо стварне потребе путника, а не да нагађамо. Одговори ће се анализирати збирно и користити за припрему конкретних предлога за унапређење јавног превоза.</div>
+<div id="surveyLoading" class="survey-loader">Учитавање анкете…</div>
+<form id="surveyForm" hidden>
+<div class="survey-progress"><div class="survey-progress-row"><span>Попуњеност анкете</span><span id="surveyProgressText">0 од 0 обавезних</span></div><div class="survey-progress-track"><div class="survey-progress-fill" id="surveyProgressFill"></div></div></div>
+<div id="surveyQuestions"></div>
+<div class="survey-honeypot" aria-hidden="true"><label for="website">Не попуњавати</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<div class="survey-actions"><button class="survey-submit" id="surveySubmit" type="submit">Пошаљи одговоре →</button><span class="survey-small">Слањем анкете не остављаш личне податке. Једно попуњавање шаље све твоје одговоре заједно.</span></div>
+<div id="surveyStatus" class="survey-status" role="status" aria-live="polite"></div>
+</form>
+<section id="surveyThanks" class="survey-thanks">
+<div style="font-size:38px;color:#17643b" aria-hidden="true">✓</div>
+<h2>Хвала ти на учешћу!</h2>
+<p>Твој одговор је забележен. Што више људи подели своје искуство, то ће слика потреба за јавним превозом бити јаснија.</p>
+</section>
+</main>
+<footer><div class="wrap">ОДГОВОРНА ПЛАНА · Место за заједничко деловање · © <span id="year"></span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://hmfeizkmpmxcnzhwxgbn.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_JPtLezaiIeq4MsQ2f3LSlg_nT01Chxe';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const surveySlug='javni-prevoz-potrebe-gradjana';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let survey=null, questions=[];
+
+function renderQuestion(q,index){
+ const required=q.obavezno?'<span class="survey-required">* обавезно</span>':'';
+ let input='';
+ if(q.tip_pitanja==='text'){
+  input='<textarea maxlength="1500" data-answer="'+q.id+'" placeholder="Упиши свој одговор…"></textarea>';
+ }else if(q.tip_pitanja==='multiple'){
+  input='<div class="survey-options">'+(q.opcije||[]).map(o=>'<label class="survey-option"><input type="checkbox" data-answer="'+q.id+'" value="'+esc(o.value)+'"><span>'+esc(o.label)+'</span></label>').join('')+'</div>';
+ }else{
+  input='<div class="survey-options">'+(q.opcije||[]).map(o=>'<label class="survey-option"><input type="radio" name="q-'+q.id+'" data-answer="'+q.id+'" value="'+esc(o.value)+'" '+(q.obavezno?'required':'')+'><span>'+esc(o.label)+'</span></label>').join('')+'</div>';
+ }
+ return '<section class="survey-question" data-question="'+q.id+'"><div class="survey-question-head"><span class="survey-number">'+(index+1)+'</span><h2>'+esc(q.pitanje)+required+'</h2></div>'+input+'</section>';
+}
+
+function updateProgress(){
+ const required=questions.filter(q=>q.obavezno);
+ const completed=required.filter(q=>{
+  const nodes=Array.from(document.querySelectorAll('[data-answer="'+q.id+'"]'));
+  if(q.tip_pitanja==='text')return nodes[0]?.value.trim().length>0;
+  if(q.tip_pitanja==='multiple')return nodes.some(n=>n.checked);
+  return nodes.some(n=>n.checked);
+ }).length;
+ document.getElementById('surveyProgressText').textContent=completed+' од '+required.length+' обавезних';
+ document.getElementById('surveyProgressFill').style.width=(required.length?completed/required.length*100:100)+'%';
+}
+
+function getAnswers(){
+ return questions.map(q=>{
+  const nodes=Array.from(document.querySelectorAll('[data-answer="'+q.id+'"]'));
+  let answer=null;
+  if(q.tip_pitanja==='text')answer=nodes[0]?.value.trim()||null;
+  else if(q.tip_pitanja==='multiple')answer=nodes.filter(n=>n.checked).map(n=>n.value);
+  else answer=nodes.find(n=>n.checked)?.value||null;
+  return {pitanje_id:q.id,answer};
+ }).filter(x=>x.answer!==null && x.answer!=='' && !(Array.isArray(x.answer)&&x.answer.length===0));
+}
+
+async function loadSurvey(){
+ const loading=document.getElementById('surveyLoading');
+ try{
+  const {data,error}=await db.from('ankete').select('id,naziv,opis,status,datum_pocetka,datum_zavrsetka').eq('slug',surveySlug).eq('status','published').maybeSingle();
+  if(error)throw error;
+  if(!data)throw new Error('Анкета тренутно није доступна.');
+  survey=data;
+  const {data:items,error:qError}=await db.from('anketa_pitanja').select('id,pitanje,tip_pitanja,opcije,redosled,obavezno').eq('anketa_id',survey.id).order('redosled');
+  if(qError)throw qError;
+  questions=items||[];
+  if(!questions.length)throw new Error('Питања тренутно нису доступна.');
+  document.getElementById('surveyQuestions').innerHTML=questions.map(renderQuestion).join('');
+  document.getElementById('surveyForm').hidden=false;
+  loading.hidden=true;
+  document.getElementById('surveyForm').addEventListener('input',updateProgress);
+  document.getElementById('surveyForm').addEventListener('change',updateProgress);
+  updateProgress();
+ }catch(e){
+  console.error(e);
+  loading.textContent=e.message==='Анкета тренутно није доступна.'?e.message:'Анкета тренутно не може да се учита. Покушај поново касније.';
+ }
+}
+
+document.getElementById('surveyForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const form=e.currentTarget,button=document.getElementById('surveySubmit'),status=document.getElementById('surveyStatus');
+ status.className='survey-status';status.textContent='';
+ if(document.getElementById('website').value)return;
+ const missing=questions.find(q=>q.obavezno&&!getAnswers().some(a=>a.pitanje_id===q.id));
+ if(missing){
+  status.className='survey-status error';status.textContent='Попуни сва обавезна питања. Провери питање: '+missing.pitanje;
+  document.querySelector('[data-question="'+missing.id+'"]')?.scrollIntoView({behavior:'smooth',block:'center'});
+  return;
+ }
+ button.disabled=true;button.textContent='Шаљем одговоре…';
+ try{
+  const payload={survey_id:survey.id,submission_id:crypto.randomUUID(),answers:getAnswers(),website:document.getElementById('website').value};
+  const response=await fetch(SUPABASE_URL+'/functions/v1/submit-survey',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY},
+   body:JSON.stringify(payload)
+  });
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||'Слање није успело.');
+  form.hidden=true;document.getElementById('surveyThanks').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+ }catch(err){
+  console.error(err);status.className='survey-status error';status.textContent=err.message||'Слање није успело. Покушај поново.';
+  button.disabled=false;button.textContent='Пошаљи одговоре →';
+ }
+});
+document.getElementById('year').textContent=new Date().getFullYear();
+loadSurvey();
+</script>
+</body>
+</html>
