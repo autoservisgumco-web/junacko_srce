@@ -25,6 +25,8 @@
 .survey-progress-row{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:800;color:#193657}
 .survey-progress-track{height:8px;background:#e8eef6;border-radius:20px;overflow:hidden;margin-top:10px}
 .survey-progress-fill{height:100%;width:0;background:#2166F3;border-radius:20px;transition:width .2s}
+.survey-submit[hidden]{display:none!important}
+.survey-incomplete-hint{font-size:13px;color:#64748b;font-weight:650}
 .survey-question{background:#fff;border:1px solid #dce5f0;border-radius:15px;padding:20px;margin:13px 0;box-shadow:0 8px 25px #061a3508}
 .survey-question-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
 .survey-number{flex:0 0 30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#e8f1fb;color:#174b91;font-weight:900;font-size:13px}
@@ -75,10 +77,10 @@
 <div class="survey-notice"><strong>Зашто прикупљамо ове податке?</strong><br>Желимо да разумемо стварне потребе путника, а не да нагађамо. Одговори ће се анализирати збирно и користити за припрему конкретних предлога за унапређење јавног превоза.</div>
 <div id="surveyLoading" class="survey-loader">Учитавање анкете…</div>
 <form id="surveyForm" hidden>
-<div class="survey-progress"><div class="survey-progress-row"><span>Попуњеност анкете</span><span id="surveyProgressText">0 од 0 обавезних</span></div><div class="survey-progress-track"><div class="survey-progress-fill" id="surveyProgressFill"></div></div></div>
+<div class="survey-progress"><div class="survey-progress-row"><span>Попуњеност анкете</span><span id="surveyProgressText">Одговорено 0 од 11 · преостало 11</span></div><div class="survey-progress-track"><div class="survey-progress-fill" id="surveyProgressFill"></div></div></div>
 <div id="surveyQuestions"></div>
 <div class="survey-honeypot" aria-hidden="true"><label for="website">Не попуњавати</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-<div class="survey-actions"><button class="survey-submit" id="surveySubmit" type="submit">Пошаљи одговоре →</button><span class="survey-small">Слањем анкете не остављаш личне податке. Једно попуњавање шаље све твоје одговоре заједно.</span></div>
+<div class="survey-actions"><button class="survey-submit" id="surveySubmit" type="submit" hidden>Пошаљи одговоре →</button><span class="survey-incomplete-hint" id="surveyIncompleteHint">Одговори на сва питања да би се појавило дугме за слање.</span><span class="survey-small">Слањем анкете не остављаш личне податке. Једно попуњавање шаље све твоје одговоре заједно.</span></div>
 <div id="surveyStatus" class="survey-status" role="status" aria-live="polite"></div>
 </form>
 <section id="surveyThanks" class="survey-thanks">
@@ -112,15 +114,17 @@ function renderQuestion(q,index){
 }
 
 function updateProgress(){
- const required=questions.filter(q=>q.obavezno);
- const completed=required.filter(q=>{
+ const answered=questions.filter(q=>{
   const nodes=Array.from(document.querySelectorAll('[data-answer="'+q.id+'"]'));
-  if(q.tip_pitanja==='text')return nodes[0]?.value.trim().length>0;
+  if(q.tip_pitanja==='text')return !!nodes[0]?.value.trim();
   if(q.tip_pitanja==='multiple')return nodes.some(n=>n.checked);
   return nodes.some(n=>n.checked);
  }).length;
- document.getElementById('surveyProgressText').textContent=completed+' од '+required.length+' обавезних';
- document.getElementById('surveyProgressFill').style.width=(required.length?completed/required.length*100:100)+'%';
+ const remaining=questions.length-answered;
+ document.getElementById('surveyProgressText').textContent='Одговорено '+answered+' од '+questions.length+' питања · преостало '+remaining;
+ document.getElementById('surveyProgressFill').style.width=(questions.length?answered/questions.length*100:0)+'%';
+ document.getElementById('surveySubmit').hidden=remaining!==0;
+ document.getElementById('surveyIncompleteHint').hidden=remaining===0;
 }
 
 function getAnswers(){
@@ -162,15 +166,16 @@ document.getElementById('surveyForm').addEventListener('submit',async e=>{
  const form=e.currentTarget,button=document.getElementById('surveySubmit'),status=document.getElementById('surveyStatus');
  status.className='survey-status';status.textContent='';
  if(document.getElementById('website').value)return;
- const missing=questions.find(q=>q.obavezno&&!getAnswers().some(a=>a.pitanje_id===q.id));
+ const submittedAnswers=getAnswers();
+ const missing=questions.find(q=>!submittedAnswers.some(a=>a.pitanje_id===q.id));
  if(missing){
-  status.className='survey-status error';status.textContent='Попуни сва обавезна питања. Провери питање: '+missing.pitanje;
+  status.className='survey-status error';status.textContent='Попуни сва питања. Провери питање: '+missing.pitanje;
   document.querySelector('[data-question="'+missing.id+'"]')?.scrollIntoView({behavior:'smooth',block:'center'});
   return;
  }
  button.disabled=true;button.textContent='Шаљем одговоре…';
  try{
-  const payload={survey_id:survey.id,submission_id:crypto.randomUUID(),answers:getAnswers(),website:document.getElementById('website').value};
+  const payload={survey_id:survey.id,submission_id:crypto.randomUUID(),answers:submittedAnswers,website:document.getElementById('website').value};
   const response=await fetch(SUPABASE_URL+'/functions/v1/submit-survey',{
    method:'POST',
    headers:{'Content-Type':'application/json','apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY},
