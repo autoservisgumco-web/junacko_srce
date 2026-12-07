@@ -27,7 +27,16 @@
 .survey-progress-fill{height:100%;width:0;background:#2166F3;border-radius:20px;transition:width .2s}
 .survey-submit[hidden]{display:none!important}
 .survey-incomplete-hint{font-size:13px;color:#64748b;font-weight:650}
-.survey-question{background:#fff;border:1px solid #dce5f0;border-radius:15px;padding:20px;margin:13px 0;box-shadow:0 8px 25px #061a3508}
+.survey-question{background:#fff;border:1px solid #dce5f0;border-radius:15px;padding:22px;margin:13px 0;box-shadow:0 8px 25px #061a3508;min-height:250px}
+.survey-question[hidden]{display:none!important}
+.survey-step-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 2px 12px;color:#193657;font-size:14px;font-weight:850}
+.survey-step-count{font-size:13px;color:#64748b;font-weight:700}
+.survey-step-controls{display:flex;justify-content:space-between;gap:12px;margin:16px 0 22px}
+.survey-nav-button{border:1px solid #cbd8e8;background:#fff;color:#193657;border-radius:11px;padding:13px 18px;font-weight:850;font-size:15px;cursor:pointer;min-height:48px}
+.survey-nav-button.primary{background:#2166F3;color:#fff;border-color:#2166F3}
+.survey-nav-button:disabled{opacity:.45;cursor:not-allowed}
+.survey-nav-button[hidden]{display:none!important}
+.survey-submit[hidden]{display:none!important}
 .survey-question-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
 .survey-number{flex:0 0 30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#e8f1fb;color:#174b91;font-weight:900;font-size:13px}
 .survey-question h2{font-size:18px;line-height:1.35;margin:2px 0;color:#061A35}
@@ -39,7 +48,7 @@
 .survey-option span{font-size:15px;line-height:1.4}
 .survey-question textarea{width:100%;min-height:105px;border:1px solid #cbd8e8;border-radius:10px;padding:12px;font:inherit;color:#142844;background:#fbfdff;resize:vertical}
 .survey-question textarea:focus{outline:3px solid #2166f322;border-color:#2166F3}
-.survey-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:22px 0}
+.survey-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0}
 .survey-submit{background:#2166F3;color:#fff;border:0;border-radius:11px;padding:14px 22px;font-weight:850;font-size:16px;cursor:pointer;min-height:50px}
 .survey-submit:disabled{opacity:.6;cursor:wait}
 .survey-status{display:none;padding:14px 16px;border-radius:11px;margin:15px 0;font-weight:650}
@@ -51,7 +60,7 @@
 .survey-thanks p{color:#526780;max-width:560px;margin:0 auto}
 .survey-loader{padding:28px;background:#fff;border:1px dashed #b9c9df;border-radius:14px;color:#64748b;text-align:center}
 .survey-honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
-@media(max-width:620px){.survey-info{grid-template-columns:1fr}.survey-info div{padding:10px 12px}.survey-wrap{padding-top:18px}.survey-question{padding:16px}.survey-question h2{font-size:17px}.survey-actions{display:grid}.survey-submit{width:100%}}
+@media(max-width:620px){.survey-info{grid-template-columns:1fr}.survey-info div{padding:10px 12px}.survey-wrap{padding-top:18px}.survey-question{padding:16px;min-height:220px}.survey-question h2{font-size:17px}.survey-actions{display:grid}.survey-submit{width:100%}.survey-step-controls{position:sticky;bottom:8px;background:#f5f8fc;padding:8px;border-radius:13px;z-index:2}.survey-nav-button{flex:1;padding:12px 10px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -78,9 +87,14 @@
 <div id="surveyLoading" class="survey-loader">Учитавање анкете…</div>
 <form id="surveyForm" hidden>
 <div class="survey-progress"><div class="survey-progress-row"><span>Попуњеност анкете</span><span id="surveyProgressText">Одговорено 0 од 11 · преостало 11</span></div><div class="survey-progress-track"><div class="survey-progress-fill" id="surveyProgressFill"></div></div></div>
+<div class="survey-step-meta"><span id="surveyStepText">Питање 1 од 11</span><span class="survey-step-count" id="surveyStepStatus">Још ниси одговорио</span></div>
 <div id="surveyQuestions"></div>
+<div class="survey-step-controls">
+<button class="survey-nav-button" id="surveyPrevious" type="button" hidden>← Претходно</button>
+<button class="survey-nav-button primary" id="surveyNext" type="button" disabled>Следеће питање →</button>
+</div>
 <div class="survey-honeypot" aria-hidden="true"><label for="website">Не попуњавати</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-<div class="survey-actions"><button class="survey-submit" id="surveySubmit" type="submit" hidden>Пошаљи одговоре →</button><span class="survey-incomplete-hint" id="surveyIncompleteHint">Одговори на сва питања да би се појавило дугме за слање.</span><span class="survey-small">Слањем анкете не остављаш личне податке. Једно попуњавање шаље све твоје одговоре заједно.</span></div>
+<div class="survey-actions"><button class="survey-submit" id="surveySubmit" type="submit" hidden>Пошаљи одговоре →</button><span class="survey-incomplete-hint" id="surveyIncompleteHint">На сваком кораку одговори на питање и настави даље.</span><span class="survey-small">Слањем анкете не остављаш личне податке. Једно попуњавање шаље све твоје одговоре заједно.</span></div>
 <div id="surveyStatus" class="survey-status" role="status" aria-live="polite"></div>
 </form>
 <section id="surveyThanks" class="survey-thanks">
@@ -98,7 +112,7 @@ const SUPABASE_ANON_KEY='sb_publishable_JPtLezaiIeq4MsQ2f3LSlg_nT01Chxe';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 const surveySlug='javni-prevoz-potrebe-gradjana';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let survey=null, questions=[];
+let survey=null, questions=[], activeQuestionIndex=0;
 
 function renderQuestion(q,index){
  const required=q.obavezno?'<span class="survey-required">* обавезно</span>':'';
@@ -110,21 +124,39 @@ function renderQuestion(q,index){
  }else{
   input='<div class="survey-options">'+(q.opcije||[]).map(o=>'<label class="survey-option"><input type="radio" name="q-'+q.id+'" data-answer="'+q.id+'" value="'+esc(o.value)+'" '+(q.obavezno?'required':'')+'><span>'+esc(o.label)+'</span></label>').join('')+'</div>';
  }
- return '<section class="survey-question" data-question="'+q.id+'"><div class="survey-question-head"><span class="survey-number">'+(index+1)+'</span><h2>'+esc(q.pitanje)+required+'</h2></div>'+input+'</section>';
+ return '<section class="survey-question" data-question="'+q.id+'" '+(index===activeQuestionIndex?'':'hidden')+'><div class="survey-question-head"><span class="survey-number">'+(index+1)+'</span><h2>'+esc(q.pitanje)+required+'</h2></div>'+input+'</section>';
 }
 
+function questionAnswered(q){
+ const nodes=Array.from(document.querySelectorAll('[data-answer="'+q.id+'"]'));
+ if(q.tip_pitanja==='text')return !!nodes[0]?.value.trim();
+ return nodes.some(n=>n.checked);
+}
+function updateWizard(){
+ questions.forEach((q,i)=>{
+  const screen=document.querySelector('[data-question="'+q.id+'"]');
+  if(screen)screen.hidden=i!==activeQuestionIndex;
+ });
+ const current=questions[activeQuestionIndex];
+ const answered=current?questionAnswered(current):false;
+ const isLast=activeQuestionIndex===questions.length-1;
+ const allAnswered=questions.every(questionAnswered);
+ document.getElementById('surveyStepText').textContent='Питање '+(activeQuestionIndex+1)+' од '+questions.length;
+ document.getElementById('surveyStepStatus').textContent=answered?'Одговор је забележен':'Изабери одговор';
+ document.getElementById('surveyPrevious').hidden=activeQuestionIndex===0;
+ document.getElementById('surveyNext').hidden=isLast;
+ document.getElementById('surveyNext').disabled=!answered;
+ document.getElementById('surveyNext').textContent=activeQuestionIndex===questions.length-2?'Последње питање →':'Следеће питање →';
+ document.getElementById('surveySubmit').hidden=!(isLast&&allAnswered);
+ document.getElementById('surveyIncompleteHint').hidden=!(isLast&&!allAnswered);
+ if(isLast&&!allAnswered)document.getElementById('surveyIncompleteHint').textContent='Одговори на ово питање да би послао анкету.';
+}
 function updateProgress(){
- const answered=questions.filter(q=>{
-  const nodes=Array.from(document.querySelectorAll('[data-answer="'+q.id+'"]'));
-  if(q.tip_pitanja==='text')return !!nodes[0]?.value.trim();
-  if(q.tip_pitanja==='multiple')return nodes.some(n=>n.checked);
-  return nodes.some(n=>n.checked);
- }).length;
+ const answered=questions.filter(questionAnswered).length;
  const remaining=questions.length-answered;
  document.getElementById('surveyProgressText').textContent='Одговорено '+answered+' од '+questions.length+' питања · преостало '+remaining;
  document.getElementById('surveyProgressFill').style.width=(questions.length?answered/questions.length*100:0)+'%';
- document.getElementById('surveySubmit').hidden=remaining!==0;
- document.getElementById('surveyIncompleteHint').hidden=remaining===0;
+ updateWizard();
 }
 
 function getAnswers(){
@@ -155,6 +187,8 @@ async function loadSurvey(){
   document.getElementById('surveyForm').addEventListener('input',updateProgress);
   document.getElementById('surveyForm').addEventListener('change',updateProgress);
   updateProgress();
+  document.getElementById('surveyPrevious').addEventListener('click',()=>{if(activeQuestionIndex>0){activeQuestionIndex--;updateWizard();}});
+  document.getElementById('surveyNext').addEventListener('click',()=>{if(activeQuestionIndex<questions.length-1&&questionAnswered(questions[activeQuestionIndex])){activeQuestionIndex++;updateWizard();}});
  }catch(e){
   console.error(e);
   loading.textContent=e.message==='Анкета тренутно није доступна.'?e.message:'Анкета тренутно не може да се учита. Покушај поново касније.';
@@ -170,7 +204,8 @@ document.getElementById('surveyForm').addEventListener('submit',async e=>{
  const missing=questions.find(q=>!submittedAnswers.some(a=>a.pitanje_id===q.id));
  if(missing){
   status.className='survey-status error';status.textContent='Попуни сва питања. Провери питање: '+missing.pitanje;
-  document.querySelector('[data-question="'+missing.id+'"]')?.scrollIntoView({behavior:'smooth',block:'center'});
+  activeQuestionIndex=questions.findIndex(q=>q.id===missing.id);
+  updateWizard();
   return;
  }
  button.disabled=true;button.textContent='Шаљем одговоре…';
